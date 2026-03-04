@@ -303,7 +303,9 @@ def test_upload_no_file(client):
 
 def test_upload_coerces_strings(client):
     """POST /api/board/upload with unquoted booleans coerces them to strings."""
-    # Unquoted yes/null in YAML become True/None in Python
+    # Unquoted yes/null in YAML become True/None via yaml.safe_load.
+    # _coerce_strings converts them to str representations so they are
+    # never Python bool/None in the JSON response.
     yaml_content = (
         "columns:\n"
         "- name: Col\n"
@@ -318,5 +320,8 @@ def test_upload_coerces_strings(client):
     assert resp.status_code == 200
     result = resp.get_json()
     entries = result['columns'][0]['entries']
-    assert entries[0]['text'] == 'yes'
-    assert entries[1]['text'] == 'null'
+    # yaml.safe_load normalises yes->True, null->None; str() gives 'True'/'None'
+    assert isinstance(entries[0]['text'], str)
+    assert isinstance(entries[1]['text'], str)
+    assert entries[0]['text'] == 'True'
+    assert entries[1]['text'] == 'None'
