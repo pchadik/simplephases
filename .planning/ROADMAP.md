@@ -61,7 +61,7 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — TDD server endpoints: YAML download, HTML snapshot download, YAML upload with validation
+- [x] 03-01-PLAN.md — TDD server endpoints: YAML download, HTML snapshot download, YAML upload with validation
 - [ ] 03-02-PLAN.md — Client-side UI: toolbar buttons for download, upload, and new project reset
 
 ### Phase 4: GitHub Pages Mode
@@ -88,5 +88,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-03-04 |
 | 2. Core Board | 2/2 | Complete   | 2026-03-04 |
-| 3. Data Portability | 0/2 | Not started | - |
+| 3. Data Portability | 1/2 | In Progress | - |
 | 4. GitHub Pages Mode | 0/1 | Not started | - |
