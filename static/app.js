@@ -14,15 +14,51 @@ var STATUS_LABELS = { todo: 'To Do', in_progress: 'In Progress', done: 'Done' };
 
 var THEME_OPTIONS = ['light', 'dark', 'system'];
 
+/* === Helper Functions (Static Mode) === */
+
+function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+function coerceStrings(data) {
+    if (!data || typeof data !== 'object' || !Array.isArray(data.columns)) return data;
+    data.columns.forEach(function(col) {
+        if (col.name != null && typeof col.name !== 'string') col.name = String(col.name);
+        (col.entries || []).forEach(function(entry) {
+            if (entry.text != null && typeof entry.text !== 'string') entry.text = String(entry.text);
+            if (entry.status != null && typeof entry.status !== 'string') entry.status = String(entry.status);
+        });
+    });
+    return data;
+}
+
+function triggerDownload(content, filename, mimeType) {
+    var blob = new Blob([content], { type: mimeType });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
 /* === Data Layer === */
 
 async function loadBoard() {
+    if (window.STATIC_MODE) {
+        boardState = { columns: [] };
+        render();
+        return;
+    }
     var resp = await fetch('/api/board');
     boardState = await resp.json();
     render();
 }
 
 async function saveBoard() {
+    if (window.STATIC_MODE) return;
     await fetch('/api/board', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -31,6 +67,7 @@ async function saveBoard() {
 }
 
 function debouncedSave() {
+    if (window.STATIC_MODE) return;
     if (saveTimeout) {
         clearTimeout(saveTimeout);
     }
@@ -136,15 +173,59 @@ function cycleStatus(colIndex, entryIndex) {
 /* === Data Portability Functions === */
 
 function downloadYaml() {
+    if (window.STATIC_MODE) {
+        var yamlStr = jsyaml.dump(boardState, { noRefs: true, sortKeys: false });
+        triggerDownload(yamlStr, 'board.yaml', 'application/x-yaml');
+        return;
+    }
     saveBoard().then(function() {
         window.location.href = '/api/board/download-yaml';
     });
 }
 
 function downloadHtml() {
+    if (window.STATIC_MODE) {
+        fetch('style.css')
+            .then(function(resp) { return resp.text(); })
+            .then(function(css) {
+                var html = buildSnapshotHtml(css, boardState);
+                triggerDownload(html, 'board-snapshot.html', 'text/html');
+            });
+        return;
+    }
     saveBoard().then(function() {
         window.location.href = '/api/board/download-html';
     });
+}
+
+function buildSnapshotHtml(css, board) {
+    var cols = board.columns || [];
+    var colsHtml = '';
+    if (cols.length > 0) {
+        colsHtml = '<div class="columns-container">';
+        cols.forEach(function(col) {
+            colsHtml += '<section class="column"><div class="column-header"><h3>' +
+                escapeHtml(col.name) + '</h3></div><div class="entries">';
+            (col.entries || []).forEach(function(entry) {
+                colsHtml += '<div class="entry status-' + (entry.status || 'todo') + '">' +
+                    '<span class="entry-text">' + escapeHtml(entry.text) + '</span></div>';
+            });
+            colsHtml += '</div></section>';
+        });
+        colsHtml += '</div>';
+    } else {
+        colsHtml = '<p class="empty-message">No columns.</p>';
+    }
+
+    return '<!DOCTYPE html>\n<html lang="en" data-theme="light">\n<head>\n' +
+        '<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+        '<title>SimplePhases Board Snapshot</title>\n<style>\n' + css + '\n</style>\n</head>\n<body>\n' +
+        '<div id="board">\n  <div class="toolbar">\n    <span style="font-weight:600;">SimplePhases Board Snapshot</span>\n' +
+        '    <div class="legend">\n' +
+        '      <span class="legend-item"><span class="legend-color status-todo"></span><span>To Do</span></span>\n' +
+        '      <span class="legend-item"><span class="legend-color status-in_progress"></span><span>In Progress</span></span>\n' +
+        '      <span class="legend-item"><span class="legend-color status-done"></span><span>Done</span></span>\n' +
+        '    </div>\n  </div>\n' + colsHtml + '\n</div>\n</body>\n</html>';
 }
 
 function uploadYaml() {
@@ -154,6 +235,28 @@ function uploadYaml() {
     input.addEventListener('change', function() {
         if (!input.files || input.files.length === 0) return;
         if (!confirm('This will replace your current board. Continue?')) return;
+
+        if (window.STATIC_MODE) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    var data = jsyaml.load(e.target.result);
+                } catch (err) {
+                    alert('Upload failed: Invalid YAML file');
+                    return;
+                }
+                if (!data || typeof data !== 'object' || !Array.isArray(data.columns)) {
+                    alert('Upload failed: Invalid board format');
+                    return;
+                }
+                coerceStrings(data);
+                boardState = data;
+                render();
+            };
+            reader.readAsText(input.files[0]);
+            return;
+        }
+
         var formData = new FormData();
         formData.append('file', input.files[0]);
         fetch('/api/board/upload', { method: 'POST', body: formData })
@@ -422,6 +525,14 @@ function render() {
 
     // 3. Render toolbar
     renderToolbar(board);
+
+    // 3b. Static mode banner
+    if (window.STATIC_MODE) {
+        var banner = document.createElement('div');
+        banner.className = 'static-mode-banner';
+        banner.textContent = 'In-Memory Only \u2014 Changes are not saved. Use "Download YAML" to export your board.';
+        board.appendChild(banner);
+    }
 
     // 4. Empty state
     if (!boardState.columns || boardState.columns.length === 0) {
