@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 03-02-PLAN.md
-last_updated: "2026-03-04T20:00:03.831Z"
-last_activity: 2026-03-04 — Completed 03-02-PLAN.md (Data Portability UI)
+stopped_at: Completed 04-01-PLAN.md
+last_updated: "2026-03-04T23:39:10.242Z"
+last_activity: 2026-03-04 — Completed 04-01-PLAN.md (STATIC_MODE branches)
 progress:
   total_phases: 4
   completed_phases: 3
-  total_plans: 6
-  completed_plans: 6
-  percent: 86
+  total_plans: 8
+  completed_plans: 7
+  percent: 88
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-03)
 
 **Core value:** Dead-simple visual project tracking that saves to a human-readable YAML file — no database, no accounts, no complexity.
-**Current focus:** Phase 3 complete, Phase 4 (GitHub Pages Mode) next
+**Current focus:** Phase 4 (GitHub Pages Mode) in progress
 
 ## Current Position
 
-Phase: 3 of 4 (Data Portability) -- COMPLETE
-Plan: 2 of 2 in current phase (all done)
-Status: Phase 03 Complete
-Last activity: 2026-03-04 — Completed 03-02-PLAN.md (Data Portability UI)
+Phase: 4 of 4 (GitHub Pages Mode) -- IN PROGRESS
+Plan: 1 of 2 in current phase (1 done)
+Status: Phase 04 Plan 01 Complete
+Last activity: 2026-03-04 — Completed 04-01-PLAN.md (STATIC_MODE branches)
 
-Progress: [████████░░] 86%
+Progress: [█████████░] 88%
 
 ## Performance Metrics
 
@@ -56,6 +56,7 @@ Progress: [████████░░] 86%
 | Phase 02 P02 | 5min | 3 tasks | 2 files |
 | Phase 03 P01 | 2min | 1 task | 2 files |
 | Phase 03 P02 | 5min | 2 tasks | 2 files |
+| Phase 04 P01 | 2min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -84,6 +85,10 @@ Recent decisions affecting current work:
 - [Phase 03]: saveBoard() called before download to flush debounced saves, ensuring exported file has latest edits
 - [Phase 03]: confirm() dialog gates both upload (replaces board) and new project (clears board)
 - [Phase 03]: newProject calls saveBoard() directly (not debounced) for immediate persistence of reset
+- [Phase 04]: All jsyaml.* calls guarded inside STATIC_MODE blocks (jsyaml CDN not loaded in server mode)
+- [Phase 04]: coerceStrings applied after jsyaml.load to handle YAML boolean/null coercion
+- [Phase 04]: buildSnapshotHtml mirrors server SNAPSHOT_TEMPLATE structure for cross-mode consistency
+- [Phase 04]: STATIC_MODE guard pattern: early return from server-dependent functions
 
 ### Pending Todos
 
@@ -95,6 +100,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-04T18:39:42Z
-Stopped at: Completed 03-02-PLAN.md
+Last session: 2026-03-04T23:37:26Z
+Stopped at: Completed 04-01-PLAN.md
 Resume file: None

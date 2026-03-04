@@ -44,12 +44,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### GitHub Pages Mode
 
-- [ ] **GHPG-01**: App can run as a static site (no server) on GitHub Pages
-- [ ] **GHPG-02**: GH Pages version uses same board UI as server version
-- [ ] **GHPG-03**: GH Pages version supports YAML upload to load a project
-- [ ] **GHPG-04**: GH Pages version supports YAML download to save a project
-- [ ] **GHPG-05**: GH Pages version does NOT auto-save (board is in-memory only)
-- [ ] **GHPG-06**: GH Pages version supports HTML snapshot download
+- [x] **GHPG-01**: App can run as a static site (no server) on GitHub Pages
+- [x] **GHPG-02**: GH Pages version uses same board UI as server version
+- [x] **GHPG-03**: GH Pages version supports YAML upload to load a project
+- [x] **GHPG-04**: GH Pages version supports YAML download to save a project
+- [x] **GHPG-05**: GH Pages version does NOT auto-save (board is in-memory only)
+- [x] **GHPG-06**: GH Pages version supports HTML snapshot download
 
 ## v2 Requirements
 
@@ -103,12 +103,12 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DATA-04 | Phase 3 | Complete |
 | THME-01 | Phase 2 | Complete |
 | THME-02 | Phase 2 | Complete |
-| GHPG-01 | Phase 4 | Pending |
-| GHPG-02 | Phase 4 | Pending |
-| GHPG-03 | Phase 4 | Pending |
-| GHPG-04 | Phase 4 | Pending |
-| GHPG-05 | Phase 4 | Pending |
-| GHPG-06 | Phase 4 | Pending |
+| GHPG-01 | Phase 4 | Complete |
+| GHPG-02 | Phase 4 | Complete |
+| GHPG-03 | Phase 4 | Complete |
+| GHPG-04 | Phase 4 | Complete |
+| GHPG-05 | Phase 4 | Complete |
+| GHPG-06 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 26 total
