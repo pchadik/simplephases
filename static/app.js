@@ -133,6 +133,56 @@ function cycleStatus(colIndex, entryIndex) {
     debouncedSave();
 }
 
+/* === Data Portability Functions === */
+
+function downloadYaml() {
+    saveBoard().then(function() {
+        window.location.href = '/api/board/download-yaml';
+    });
+}
+
+function downloadHtml() {
+    saveBoard().then(function() {
+        window.location.href = '/api/board/download-html';
+    });
+}
+
+function uploadYaml() {
+    var input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.yaml,.yml';
+    input.addEventListener('change', function() {
+        if (!input.files || input.files.length === 0) return;
+        if (!confirm('This will replace your current board. Continue?')) return;
+        var formData = new FormData();
+        formData.append('file', input.files[0]);
+        fetch('/api/board/upload', { method: 'POST', body: formData })
+            .then(function(resp) {
+                if (!resp.ok) {
+                    return resp.json().then(function(errData) {
+                        throw new Error(errData.error || 'Upload failed');
+                    });
+                }
+                return resp.json();
+            })
+            .then(function(data) {
+                boardState = data;
+                render();
+            })
+            .catch(function(err) {
+                alert('Upload failed: ' + err.message);
+            });
+    });
+    input.click();
+}
+
+function newProject() {
+    if (!confirm('Start a new blank project? All current data will be cleared.')) return;
+    boardState = { columns: [] };
+    render();
+    saveBoard();
+}
+
 /* === Contenteditable Setup Helper === */
 
 function setupContentEditable(element, commitFn, originalText) {
@@ -170,6 +220,36 @@ function renderToolbar(container) {
         addColumn();
     });
     toolbar.appendChild(addBtn);
+
+    // File actions group
+    var fileActions = document.createElement('div');
+    fileActions.className = 'file-actions';
+
+    var dlYamlBtn = document.createElement('button');
+    dlYamlBtn.className = 'btn-add';
+    dlYamlBtn.textContent = 'Download YAML';
+    dlYamlBtn.addEventListener('click', downloadYaml);
+    fileActions.appendChild(dlYamlBtn);
+
+    var dlHtmlBtn = document.createElement('button');
+    dlHtmlBtn.className = 'btn-add';
+    dlHtmlBtn.textContent = 'Download HTML';
+    dlHtmlBtn.addEventListener('click', downloadHtml);
+    fileActions.appendChild(dlHtmlBtn);
+
+    var ulYamlBtn = document.createElement('button');
+    ulYamlBtn.className = 'btn-add';
+    ulYamlBtn.textContent = 'Upload YAML';
+    ulYamlBtn.addEventListener('click', uploadYaml);
+    fileActions.appendChild(ulYamlBtn);
+
+    var newProjBtn = document.createElement('button');
+    newProjBtn.className = 'btn-add';
+    newProjBtn.textContent = 'New Project';
+    newProjBtn.addEventListener('click', newProject);
+    fileActions.appendChild(newProjBtn);
+
+    toolbar.appendChild(fileActions);
 
     // Center: Legend
     var legend = document.createElement('div');
