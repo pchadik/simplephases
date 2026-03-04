@@ -8,6 +8,17 @@ def board_file(tmp_path):
 
 
 @pytest.fixture
+def client(board_file, monkeypatch):
+    """Flask test client with board_store.BOARD_FILE patched to tmp_path."""
+    import board_store
+    monkeypatch.setattr(board_store, 'BOARD_FILE', str(board_file))
+    from app import app
+    app.config['TESTING'] = True
+    with app.test_client() as c:
+        yield c
+
+
+@pytest.fixture
 def sample_board():
     """Return a dict representing a board with 2 columns, 3 entries total,
     including pathological strings as entry text values."""
