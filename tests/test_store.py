@@ -99,3 +99,23 @@ def test_save_creates_file(board_file, sample_board):
     assert not board_file.exists()
     save(sample_board, str(board_file))
     assert board_file.exists()
+
+
+def test_all_statuses_roundtrip(board_file):
+    """Board with entries in all 3 statuses round-trips through save+load correctly."""
+    board = {"columns": [
+        {"name": "Status Test", "entries": [
+            {"text": "item a", "status": "todo"},
+            {"text": "item b", "status": "in_progress"},
+            {"text": "item c", "status": "done"},
+        ]},
+    ]}
+    save(board, str(board_file))
+    loaded = load(str(board_file))
+    entries = loaded["columns"][0]["entries"]
+    assert entries[0]["status"] == "todo"
+    assert entries[1]["status"] == "in_progress"
+    assert entries[2]["status"] == "done"
+    assert entries[0]["text"] == "item a"
+    assert entries[1]["text"] == "item b"
+    assert entries[2]["text"] == "item c"
