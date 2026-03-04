@@ -13,8 +13,10 @@ BOARD_FILE = 'board.yaml'
 DEFAULT_BOARD = {'columns': []}
 
 
-def load(filepath=BOARD_FILE):
+def load(filepath=None):
     """Load board from YAML file. Returns default board if file missing or empty."""
+    if filepath is None:
+        filepath = BOARD_FILE
     try:
         with open(filepath, 'r', encoding='utf-8') as f:
             data = yaml.safe_load(f)
@@ -25,13 +27,15 @@ def load(filepath=BOARD_FILE):
         return dict(DEFAULT_BOARD)
 
 
-def save(data, filepath=BOARD_FILE):
+def save(data, filepath=None):
     """Atomically write board data to YAML file.
 
     Uses tempfile.mkstemp in the same directory as the target file
     followed by os.replace for atomic rename. Ensures no partial
     writes on crash.
     """
+    if filepath is None:
+        filepath = BOARD_FILE
     dumped = yaml.safe_dump(
         data,
         default_flow_style=False,
