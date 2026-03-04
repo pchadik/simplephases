@@ -12,7 +12,7 @@ SimplePhases delivers a dead-simple visual project board in four phases. Phase 1
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Flask server + atomic YAML persistence + JS state scaffold
+- [x] **Phase 1: Foundation** - Flask server + atomic YAML persistence + JS state scaffold
 - [ ] **Phase 2: Core Board** - Full board interaction: column/entry CRUD, status cycling, drag reorder, theme
 - [ ] **Phase 3: Data Portability** - YAML and HTML export/import, new project reset
 - [ ] **Phase 4: GitHub Pages Mode** - Static site version with no server dependency
@@ -30,8 +30,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans:** 2 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — TDD board_store.py: atomic YAML persistence with round-trip fidelity tests
-- [ ] 01-02-PLAN.md — Flask app with API routes, SPA shell, and JS state scaffold
+- [x] 01-01-PLAN.md — TDD board_store.py: atomic YAML persistence with round-trip fidelity tests
+- [x] 01-02-PLAN.md — Flask app with API routes, SPA shell, and JS state scaffold
 
 ### Phase 2: Core Board
 **Goal**: Users can manage a full project board — columns, entries, statuses, drag reorder, and dark mode
@@ -85,7 +85,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/2 | Not started | - |
+| 1. Foundation | 2/2 | Complete | 2026-03-04 |
 | 2. Core Board | 0/2 | Not started | - |
 | 3. Data Portability | 0/1 | Not started | - |
 | 4. GitHub Pages Mode | 0/1 | Not started | - |
