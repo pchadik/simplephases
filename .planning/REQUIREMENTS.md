@@ -9,20 +9,20 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Board Structure
 
-- [ ] **BOARD-01**: User can add a new column via "+" button
-- [ ] **BOARD-02**: User can name/rename a column by editing its header
-- [ ] **BOARD-03**: User can delete a column (with confirmation)
-- [ ] **BOARD-04**: User can reorder columns left/right via arrow buttons
-- [ ] **BOARD-05**: User can add a new entry to any column
-- [ ] **BOARD-06**: User can edit entry text inline
-- [ ] **BOARD-07**: User can delete an entry
-- [ ] **BOARD-08**: User can drag-to-reorder entries within a column
+- [x] **BOARD-01**: User can add a new column via "+" button
+- [x] **BOARD-02**: User can name/rename a column by editing its header
+- [x] **BOARD-03**: User can delete a column (with confirmation)
+- [x] **BOARD-04**: User can reorder columns left/right via arrow buttons
+- [x] **BOARD-05**: User can add a new entry to any column
+- [x] **BOARD-06**: User can edit entry text inline
+- [x] **BOARD-07**: User can delete an entry
+- [x] **BOARD-08**: User can drag-to-reorder entries within a column
 
 ### Status
 
-- [ ] **STAT-01**: User can click an entry to cycle its color through 3 statuses: To Do → In Progress → Done
-- [ ] **STAT-02**: Status colors are visually distinct (neutral/gray, blue/yellow, green)
-- [ ] **STAT-03**: A legend/tools section shows what each color means
+- [x] **STAT-01**: User can click an entry to cycle its color through 3 statuses: To Do → In Progress → Done
+- [x] **STAT-02**: Status colors are visually distinct (neutral/gray, blue/yellow, green)
+- [x] **STAT-03**: A legend/tools section shows what each color means
 
 ### Persistence
 
@@ -39,8 +39,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Theme
 
-- [ ] **THME-01**: User can toggle between light, dark, and system theme
-- [ ] **THME-02**: Theme preference persists across sessions (localStorage)
+- [x] **THME-01**: User can toggle between light, dark, and system theme
+- [x] **THME-02**: Theme preference persists across sessions (localStorage)
 
 ### GitHub Pages Mode
 
@@ -83,17 +83,17 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| BOARD-01 | Phase 2 | Pending |
-| BOARD-02 | Phase 2 | Pending |
-| BOARD-03 | Phase 2 | Pending |
-| BOARD-04 | Phase 2 | Pending |
-| BOARD-05 | Phase 2 | Pending |
-| BOARD-06 | Phase 2 | Pending |
-| BOARD-07 | Phase 2 | Pending |
-| BOARD-08 | Phase 2 | Pending |
-| STAT-01 | Phase 2 | Pending |
-| STAT-02 | Phase 2 | Pending |
-| STAT-03 | Phase 2 | Pending |
+| BOARD-01 | Phase 2 | Complete |
+| BOARD-02 | Phase 2 | Complete |
+| BOARD-03 | Phase 2 | Complete |
+| BOARD-04 | Phase 2 | Complete |
+| BOARD-05 | Phase 2 | Complete |
+| BOARD-06 | Phase 2 | Complete |
+| BOARD-07 | Phase 2 | Complete |
+| BOARD-08 | Phase 2 | Complete |
+| STAT-01 | Phase 2 | Complete |
+| STAT-02 | Phase 2 | Complete |
+| STAT-03 | Phase 2 | Complete |
 | PERS-01 | Phase 1 | Complete |
 | PERS-02 | Phase 1 | Complete |
 | PERS-03 | Phase 1 | Complete |
@@ -101,8 +101,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DATA-02 | Phase 3 | Pending |
 | DATA-03 | Phase 3 | Pending |
 | DATA-04 | Phase 3 | Pending |
-| THME-01 | Phase 2 | Pending |
-| THME-02 | Phase 2 | Pending |
+| THME-01 | Phase 2 | Complete |
+| THME-02 | Phase 2 | Complete |
 | GHPG-01 | Phase 4 | Pending |
 | GHPG-02 | Phase 4 | Pending |
 | GHPG-03 | Phase 4 | Pending |

@@ -43,11 +43,11 @@ Plans:
   3. Clicking an entry cycles its color through To Do (gray), In Progress (blue/yellow), and Done (green)
   4. A legend in the interface identifies what each status color means
   5. User can switch between light, dark, and system theme and the preference persists after a page reload
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 02-01: Board service (column/entry CRUD), all mutation API endpoints, full-state exchange pattern
-- [ ] 02-02: Frontend rendering from JS state object, inline editing, status cycling, SortableJS drag reorder, status legend, theme toggle
+- [ ] 02-01-PLAN.md — API round-trip tests for CRUD data shapes, HTML structure updates (SortableJS CDN, theme script), CSS theming system with custom properties
+- [ ] 02-02-PLAN.md — Interactive app.js: column/entry CRUD, contenteditable editing, SortableJS drag reorder, status cycling, theme toggle, legend, HTML content tests
 
 ### Phase 3: Data Portability
 **Goal**: Users can export, import, and reset their board without losing work
