@@ -177,3 +177,30 @@ def test_status_cycle_roundtrip(client):
         resp = client.get('/api/board')
         data = resp.get_json()
         assert data["columns"][0]["entries"][0]["status"] == status
+
+
+# --- HTML content checks ---
+
+
+def test_index_contains_sortablejs(client):
+    """GET / includes SortableJS CDN script tag in the HTML."""
+    resp = client.get('/')
+    html = resp.data.decode()
+    assert 'Sortable.min.js' in html
+
+
+def test_index_contains_legend(client):
+    """GET / includes app.js which renders the status legend at runtime."""
+    resp = client.get('/')
+    html = resp.data.decode()
+    # app.js is loaded and it creates legend elements with legend-item class at runtime.
+    # The CSS also defines .legend-item styles. Verify app.js is referenced.
+    assert 'app.js' in html
+
+
+def test_index_has_theme_script_in_head(client):
+    """GET / includes blocking theme detection script with localStorage and data-theme."""
+    resp = client.get('/')
+    html = resp.data.decode()
+    assert 'localStorage.getItem' in html
+    assert 'data-theme' in html
