@@ -13,7 +13,7 @@ SimplePhases delivers a dead-simple visual project board in four phases. Phase 1
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Flask server + atomic YAML persistence + JS state scaffold
-- [ ] **Phase 2: Core Board** - Full board interaction: column/entry CRUD, status cycling, drag reorder, theme
+- [x] **Phase 2: Core Board** - Full board interaction: column/entry CRUD, status cycling, drag reorder, theme (completed 2026-03-04)
 - [ ] **Phase 3: Data Portability** - YAML and HTML export/import, new project reset
 - [ ] **Phase 4: GitHub Pages Mode** - Static site version with no server dependency
 
@@ -43,11 +43,11 @@ Plans:
   3. Clicking an entry cycles its color through To Do (gray), In Progress (blue/yellow), and Done (green)
   4. A legend in the interface identifies what each status color means
   5. User can switch between light, dark, and system theme and the preference persists after a page reload
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 
 Plans:
-- [ ] 02-01-PLAN.md — API round-trip tests for CRUD data shapes, HTML structure updates (SortableJS CDN, theme script), CSS theming system with custom properties
-- [ ] 02-02-PLAN.md — Interactive app.js: column/entry CRUD, contenteditable editing, SortableJS drag reorder, status cycling, theme toggle, legend, HTML content tests
+- [x] 02-01-PLAN.md — API round-trip tests for CRUD data shapes, HTML structure updates (SortableJS CDN, theme script), CSS theming system with custom properties
+- [x] 02-02-PLAN.md — Interactive app.js: column/entry CRUD, contenteditable editing, SortableJS drag reorder, status cycling, theme toggle, legend, HTML content tests
 
 ### Phase 3: Data Portability
 **Goal**: Users can export, import, and reset their board without losing work
@@ -58,10 +58,11 @@ Plans:
   2. User can upload a previously saved YAML file and the board restores to its saved state
   3. User can download a standalone HTML snapshot of the board that renders correctly in a browser with no server
   4. User can start a new blank project (with a confirmation prompt) without restarting the server
-**Plans**: TBD
+**Plans:** 2 plans
 
 Plans:
-- [ ] 03-01: YAML download, YAML upload with validation, new project reset, and HTML snapshot export
+- [ ] 03-01-PLAN.md — TDD server endpoints: YAML download, HTML snapshot download, YAML upload with validation
+- [ ] 03-02-PLAN.md — Client-side UI: toolbar buttons for download, upload, and new project reset
 
 ### Phase 4: GitHub Pages Mode
 **Goal**: The board runs as a fully functional static site on GitHub Pages with no server
@@ -86,6 +87,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete | 2026-03-04 |
-| 2. Core Board | 0/2 | Not started | - |
-| 3. Data Portability | 0/1 | Not started | - |
+| 2. Core Board | 2/2 | Complete   | 2026-03-04 |
+| 3. Data Portability | 0/2 | Not started | - |
 | 4. GitHub Pages Mode | 0/1 | Not started | - |

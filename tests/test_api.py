@@ -1,5 +1,6 @@
 """Integration tests for Flask API endpoints."""
 
+import io
 import yaml
 import board_store
 
@@ -204,3 +205,118 @@ def test_index_has_theme_script_in_head(client):
     html = resp.data.decode()
     assert 'localStorage.getItem' in html
     assert 'data-theme' in html
+
+
+# --- Data Portability: YAML Download (DATA-01) ---
+
+
+def test_download_yaml(client, sample_board):
+    """GET /api/board/download-yaml returns 200 with YAML content matching board state."""
+    client.put('/api/board', json=sample_board)
+    resp = client.get('/api/board/download-yaml')
+    assert resp.status_code == 200
+    assert 'yaml' in resp.content_type
+    assert 'board.yaml' in resp.headers.get('Content-Disposition', '')
+    parsed = yaml.safe_load(resp.data)
+    assert parsed == sample_board
+
+
+def test_download_yaml_matches_state(client):
+    """PUT a specific board, GET /api/board/download-yaml, verify YAML body matches PUT data."""
+    board = {"columns": [{"name": "TestCol", "entries": [
+        {"text": "Item1", "status": "todo"},
+        {"text": "Item2", "status": "done"},
+    ]}]}
+    client.put('/api/board', json=board)
+    resp = client.get('/api/board/download-yaml')
+    parsed = yaml.safe_load(resp.data)
+    assert parsed == board
+
+
+# --- Data Portability: HTML Snapshot (DATA-02) ---
+
+
+def test_download_html_self_contained(client, sample_board):
+    """GET /api/board/download-html returns self-contained HTML with inlined CSS, no external refs."""
+    client.put('/api/board', json=sample_board)
+    resp = client.get('/api/board/download-html')
+    assert resp.status_code == 200
+    assert 'text/html' in resp.content_type
+    body = resp.data.decode('utf-8')
+    assert '<style>' in body
+    assert 'href="/style.css"' not in body
+    assert 'src=' not in body
+
+
+def test_download_html_contains_data(client):
+    """GET /api/board/download-html contains board column names and entry text."""
+    board = {"columns": [{"name": "TestCol", "entries": [
+        {"text": "TestEntry", "status": "todo"},
+    ]}]}
+    client.put('/api/board', json=board)
+    resp = client.get('/api/board/download-html')
+    body = resp.data.decode('utf-8')
+    assert 'TestCol' in body
+    assert 'TestEntry' in body
+
+
+# --- Data Portability: Upload (DATA-03) ---
+
+
+def test_upload_valid_yaml(client):
+    """POST /api/board/upload with valid YAML replaces board state and persists."""
+    board = {"columns": [{"name": "Uploaded", "entries": [
+        {"text": "Task1", "status": "done"},
+    ]}]}
+    yaml_content = yaml.safe_dump(board, default_flow_style=False, sort_keys=False)
+    data = {'file': (io.BytesIO(yaml_content.encode('utf-8')), 'board.yaml')}
+    resp = client.post('/api/board/upload', data=data, content_type='multipart/form-data')
+    assert resp.status_code == 200
+    assert resp.get_json() == board
+    # Verify persistence
+    get_resp = client.get('/api/board')
+    assert get_resp.get_json() == board
+
+
+def test_upload_invalid_yaml(client):
+    """POST /api/board/upload with invalid YAML returns 400 with error."""
+    data = {'file': (io.BytesIO(b'{{{{not yaml'), 'bad.yaml')}
+    resp = client.post('/api/board/upload', data=data, content_type='multipart/form-data')
+    assert resp.status_code == 400
+    assert 'error' in resp.get_json()
+
+
+def test_upload_bad_schema(client):
+    """POST /api/board/upload with valid YAML but no 'columns' key returns 400."""
+    data = {'file': (io.BytesIO(b'name: foo'), 'schema.yaml')}
+    resp = client.post('/api/board/upload', data=data, content_type='multipart/form-data')
+    assert resp.status_code == 400
+    assert 'columns' in resp.get_json()['error']
+
+
+def test_upload_no_file(client):
+    """POST /api/board/upload with no file field returns 400."""
+    resp = client.post('/api/board/upload', data={}, content_type='multipart/form-data')
+    assert resp.status_code == 400
+    assert 'error' in resp.get_json()
+
+
+def test_upload_coerces_strings(client):
+    """POST /api/board/upload with unquoted booleans coerces them to strings."""
+    # Unquoted yes/null in YAML become True/None in Python
+    yaml_content = (
+        "columns:\n"
+        "- name: Col\n"
+        "  entries:\n"
+        "  - text: yes\n"
+        "    status: todo\n"
+        "  - text: null\n"
+        "    status: done\n"
+    )
+    data = {'file': (io.BytesIO(yaml_content.encode('utf-8')), 'coerce.yaml')}
+    resp = client.post('/api/board/upload', data=data, content_type='multipart/form-data')
+    assert resp.status_code == 200
+    result = resp.get_json()
+    entries = result['columns'][0]['entries']
+    assert entries[0]['text'] == 'yes'
+    assert entries[1]['text'] == 'null'

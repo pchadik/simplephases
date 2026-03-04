@@ -1,0 +1,7 @@
+columns:
+- name: New Column
+  entries:
+  - text: ''
+    status: todo
+- name: New Column
+  entries: []
