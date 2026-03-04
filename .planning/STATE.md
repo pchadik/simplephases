@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: in-progress
-stopped_at: Completed 03-01-PLAN.md
-last_updated: "2026-03-04T18:01:12.505Z"
-last_activity: 2026-03-04 — Completed 03-01-PLAN.md (Data Portability Server Endpoints)
+status: completed
+stopped_at: Completed 03-02-PLAN.md
+last_updated: "2026-03-04T18:39:42Z"
+last_activity: 2026-03-04 — Completed 03-02-PLAN.md (Data Portability UI)
 progress:
   total_phases: 4
-  completed_phases: 2
-  total_plans: 6
-  completed_plans: 5
-  percent: 83
+  completed_phases: 3
+  total_plans: 7
+  completed_plans: 6
+  percent: 86
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-03)
 
 **Core value:** Dead-simple visual project tracking that saves to a human-readable YAML file — no database, no accounts, no complexity.
-**Current focus:** Phase 3 in progress, server endpoints done, UI next
+**Current focus:** Phase 3 complete, Phase 4 (GitHub Pages Mode) next
 
 ## Current Position
 
-Phase: 3 of 4 (Data Portability) -- IN PROGRESS
-Plan: 1 of 2 in current phase
-Status: Plan 03-01 Complete
-Last activity: 2026-03-04 — Completed 03-01-PLAN.md (Data Portability Server Endpoints)
+Phase: 3 of 4 (Data Portability) -- COMPLETE
+Plan: 2 of 2 in current phase (all done)
+Status: Phase 03 Complete
+Last activity: 2026-03-04 — Completed 03-02-PLAN.md (Data Portability UI)
 
-Progress: [████████░░] 83%
+Progress: [████████░░] 86%
 
 ## Performance Metrics
 
@@ -55,6 +55,7 @@ Progress: [████████░░] 83%
 | Phase 02 P01 | 2min | 2 tasks | 4 files |
 | Phase 02 P02 | 5min | 3 tasks | 2 files |
 | Phase 03 P01 | 2min | 1 task | 2 files |
+| Phase 03 P02 | 5min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -80,6 +81,9 @@ Recent decisions affecting current work:
 - [Phase 03]: SNAPSHOT_TEMPLATE as module-level constant in app.py (not templates/ dir) for simplicity
 - [Phase 03]: Light theme hardcoded in HTML snapshot for print readability
 - [Phase 03]: Upload coercion: yaml.safe_load normalizes yes->True, null->None; str() gives 'True'/'None'
+- [Phase 03]: saveBoard() called before download to flush debounced saves, ensuring exported file has latest edits
+- [Phase 03]: confirm() dialog gates both upload (replaces board) and new project (clears board)
+- [Phase 03]: newProject calls saveBoard() directly (not debounced) for immediate persistence of reset
 
 ### Pending Todos
 
@@ -91,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-04T18:01:12.499Z
-Stopped at: Completed 03-01-PLAN.md
+Last session: 2026-03-04T18:39:42Z
+Stopped at: Completed 03-02-PLAN.md
 Resume file: None

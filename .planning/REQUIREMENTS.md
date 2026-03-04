@@ -35,7 +35,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **DATA-01**: User can download current board as a YAML file
 - [x] **DATA-02**: User can download current board as a standalone HTML snapshot
 - [x] **DATA-03**: User can upload a YAML file to load/restore a project
-- [ ] **DATA-04**: User can start a new blank project (resets board)
+- [x] **DATA-04**: User can start a new blank project (resets board)
 
 ### Theme
 
@@ -100,7 +100,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DATA-01 | Phase 3 | Complete |
 | DATA-02 | Phase 3 | Complete |
 | DATA-03 | Phase 3 | Complete |
-| DATA-04 | Phase 3 | Pending |
+| DATA-04 | Phase 3 | Complete |
 | THME-01 | Phase 2 | Complete |
 | THME-02 | Phase 2 | Complete |
 | GHPG-01 | Phase 4 | Pending |
