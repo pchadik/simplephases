@@ -1,2 +1,5 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "docs: tests for docs/ directory (Plan 02)",
+]
