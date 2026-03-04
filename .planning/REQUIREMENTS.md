@@ -1,0 +1,120 @@
+# Requirements: SimplePhases
+
+**Defined:** 2026-03-03
+**Core Value:** Dead-simple visual project tracking that saves to a human-readable YAML file — no database, no accounts, no complexity.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Board Structure
+
+- [ ] **BOARD-01**: User can add a new column via "+" button
+- [ ] **BOARD-02**: User can name/rename a column by editing its header
+- [ ] **BOARD-03**: User can delete a column (with confirmation)
+- [ ] **BOARD-04**: User can reorder columns left/right via arrow buttons
+- [ ] **BOARD-05**: User can add a new entry to any column
+- [ ] **BOARD-06**: User can edit entry text inline
+- [ ] **BOARD-07**: User can delete an entry
+- [ ] **BOARD-08**: User can drag-to-reorder entries within a column
+
+### Status
+
+- [ ] **STAT-01**: User can click an entry to cycle its color through 3 statuses: To Do → In Progress → Done
+- [ ] **STAT-02**: Status colors are visually distinct (neutral/gray, blue/yellow, green)
+- [ ] **STAT-03**: A legend/tools section shows what each color means
+
+### Persistence
+
+- [x] **PERS-01**: Board state auto-saves to a YAML file on every change (debounced)
+- [x] **PERS-02**: YAML file uses human-readable structure (columns → entries with text and status)
+- [x] **PERS-03**: Server loads existing YAML file on startup if present
+
+### Data Portability
+
+- [ ] **DATA-01**: User can download current board as a YAML file
+- [ ] **DATA-02**: User can download current board as a standalone HTML snapshot
+- [ ] **DATA-03**: User can upload a YAML file to load/restore a project
+- [ ] **DATA-04**: User can start a new blank project (resets board)
+
+### Theme
+
+- [ ] **THME-01**: User can toggle between light, dark, and system theme
+- [ ] **THME-02**: Theme preference persists across sessions (localStorage)
+
+### GitHub Pages Mode
+
+- [ ] **GHPG-01**: App can run as a static site (no server) on GitHub Pages
+- [ ] **GHPG-02**: GH Pages version uses same board UI as server version
+- [ ] **GHPG-03**: GH Pages version supports YAML upload to load a project
+- [ ] **GHPG-04**: GH Pages version supports YAML download to save a project
+- [ ] **GHPG-05**: GH Pages version does NOT auto-save (board is in-memory only)
+- [ ] **GHPG-06**: GH Pages version supports HTML snapshot download
+
+## v2 Requirements
+
+### Enhanced Interaction
+
+- **ENHI-01**: Undo/redo for accidental deletes and status changes (Ctrl+Z)
+- **ENHI-02**: Move entries between columns
+- **ENHI-03**: Entry notes/description field (expandable)
+
+### GitHub Pages Enhanced
+
+- **GHPE-01**: Optional localStorage persistence for GH Pages mode
+- **GHPE-02**: PWA support for offline use
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Multi-user / collaboration | Single-user tool, no sync complexity |
+| Database backend | YAML file is the persistence layer |
+| Authentication / login | No users, no auth |
+| Mobile native app | Web only |
+| Real-time sync | Single user, no need |
+| Due dates / deadlines | Keeps entries simple (text + status only) |
+| Subtasks / checklists | Adds complexity counter to core value |
+| OAuth / SSO | No auth system at all |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| BOARD-01 | Phase 2 | Pending |
+| BOARD-02 | Phase 2 | Pending |
+| BOARD-03 | Phase 2 | Pending |
+| BOARD-04 | Phase 2 | Pending |
+| BOARD-05 | Phase 2 | Pending |
+| BOARD-06 | Phase 2 | Pending |
+| BOARD-07 | Phase 2 | Pending |
+| BOARD-08 | Phase 2 | Pending |
+| STAT-01 | Phase 2 | Pending |
+| STAT-02 | Phase 2 | Pending |
+| STAT-03 | Phase 2 | Pending |
+| PERS-01 | Phase 1 | Complete |
+| PERS-02 | Phase 1 | Complete |
+| PERS-03 | Phase 1 | Complete |
+| DATA-01 | Phase 3 | Pending |
+| DATA-02 | Phase 3 | Pending |
+| DATA-03 | Phase 3 | Pending |
+| DATA-04 | Phase 3 | Pending |
+| THME-01 | Phase 2 | Pending |
+| THME-02 | Phase 2 | Pending |
+| GHPG-01 | Phase 4 | Pending |
+| GHPG-02 | Phase 4 | Pending |
+| GHPG-03 | Phase 4 | Pending |
+| GHPG-04 | Phase 4 | Pending |
+| GHPG-05 | Phase 4 | Pending |
+| GHPG-06 | Phase 4 | Pending |
+
+**Coverage:**
+- v1 requirements: 26 total
+- Mapped to phases: 26
+- Unmapped: 0
+
+---
+*Requirements defined: 2026-03-03*
+*Last updated: 2026-03-03 after roadmap creation*
