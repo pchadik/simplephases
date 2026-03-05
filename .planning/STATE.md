@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 04-01-PLAN.md
-last_updated: "2026-03-04T23:39:10.242Z"
-last_activity: 2026-03-04 — Completed 04-01-PLAN.md (STATIC_MODE branches)
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-03-05T00:35:47.002Z"
+last_activity: 2026-03-04 — Completed 04-02-PLAN.md (docs/ directory for GitHub Pages)
 progress:
   total_phases: 4
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 8
-  completed_plans: 7
-  percent: 88
+  completed_plans: 8
+  percent: 100
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-03)
 
 **Core value:** Dead-simple visual project tracking that saves to a human-readable YAML file — no database, no accounts, no complexity.
-**Current focus:** Phase 4 (GitHub Pages Mode) in progress
+**Current focus:** All phases complete -- v1.0 milestone reached
 
 ## Current Position
 
-Phase: 4 of 4 (GitHub Pages Mode) -- IN PROGRESS
-Plan: 1 of 2 in current phase (1 done)
-Status: Phase 04 Plan 01 Complete
-Last activity: 2026-03-04 — Completed 04-01-PLAN.md (STATIC_MODE branches)
+Phase: 4 of 4 (GitHub Pages Mode) -- COMPLETE
+Plan: 2 of 2 in current phase (2 done)
+Status: All Plans Complete -- v1.0 Milestone Reached
+Last activity: 2026-03-04 — Completed 04-02-PLAN.md (docs/ directory for GitHub Pages)
 
-Progress: [█████████░] 88%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -57,6 +57,7 @@ Progress: [█████████░] 88%
 | Phase 03 P01 | 2min | 1 task | 2 files |
 | Phase 03 P02 | 5min | 2 tasks | 2 files |
 | Phase 04 P01 | 2min | 2 tasks | 4 files |
+| Phase 04 P02 | 2min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -89,6 +90,9 @@ Recent decisions affecting current work:
 - [Phase 04]: coerceStrings applied after jsyaml.load to handle YAML boolean/null coercion
 - [Phase 04]: buildSnapshotHtml mirrors server SNAPSHOT_TEMPLATE structure for cross-mode consistency
 - [Phase 04]: STATIC_MODE guard pattern: early return from server-dependent functions
+- [Phase 04]: docs/index.html sets window.STATIC_MODE=true before app.js loads
+- [Phase 04]: CDN script load order: SortableJS, js-yaml, then app.js (dependency order)
+- [Phase 04]: Relative paths (no leading /) in docs/index.html for GitHub Pages compatibility
 
 ### Pending Todos
 
@@ -100,6 +104,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-04T23:37:26Z
-Stopped at: Completed 04-01-PLAN.md
+Last session: 2026-03-05T00:35:33.880Z
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None

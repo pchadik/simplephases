@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - Flask server + atomic YAML persistence + JS state scaffold
 - [x] **Phase 2: Core Board** - Full board interaction: column/entry CRUD, status cycling, drag reorder, theme (completed 2026-03-04)
 - [x] **Phase 3: Data Portability** - YAML and HTML export/import, new project reset (completed 2026-03-04)
-- [ ] **Phase 4: GitHub Pages Mode** - Static site version with no server dependency
+- [x] **Phase 4: GitHub Pages Mode** - Static site version with no server dependency (completed 2026-03-04)
 
 ## Phase Details
 
@@ -74,11 +74,11 @@ Plans:
   3. User can download the current board as YAML from the GitHub Pages version
   4. User can download an HTML snapshot from the GitHub Pages version
   5. The GitHub Pages version shows a clear indicator that there is no auto-save (board is in-memory only)
-**Plans:** 2 plans
+**Plans:** 2/2 plans complete
 
 Plans:
-- [ ] 04-01-PLAN.md — Tests + STATIC_MODE branches in app.js for all server-dependent functions, banner CSS
-- [ ] 04-02-PLAN.md — docs/ directory with index.html (STATIC_MODE=true + js-yaml CDN), file copies, end-to-end verification
+- [x] 04-01-PLAN.md — Tests + STATIC_MODE branches in app.js for all server-dependent functions, banner CSS
+- [x] 04-02-PLAN.md — docs/ directory with index.html (STATIC_MODE=true + js-yaml CDN), file copies, end-to-end verification
 
 ## Progress
 
@@ -90,4 +90,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Foundation | 2/2 | Complete | 2026-03-04 |
 | 2. Core Board | 2/2 | Complete   | 2026-03-04 |
 | 3. Data Portability | 2/2 | Complete | 2026-03-04 |
-| 4. GitHub Pages Mode | 0/2 | Not started | - |
+| 4. GitHub Pages Mode | 2/2 | Complete | 2026-03-04 |
